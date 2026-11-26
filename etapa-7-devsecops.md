@@ -79,7 +79,7 @@ Qualquer uma das condições abaixo **fecha o quality gate** do momento em que �
 | B5  | Vulnerabilidade crítica não analisada |     QG6      | Momento 6, ZAP e Nuclei              | Alerta alto ou crítico sem classificação como falso positivo e sem plano de correção      | Alerta High do ZAP sem análise                                                                                                                                              |
 | B6  | Incidente aberto sem tratamento       |     QG8      | Momento 8, regras de detecção        | Alerta crítico ou alto sem triagem dentro do prazo do roteiro bloqueia novas implantações | Alerta da regra de detecção D04 ou D11 sem dono ([resposta a incidentes](../etapa-6/etapa-6-resposta-a-incidentes.md))                                                      |
 
-Uma CVE ou um alerta que a análise classifica como **falso positivo** não bloqueia, desde que a justificativa fique registrada. O exemplo de B4 mostra o ciclo completo: a CVE do `PyJWT` fecharia o QG5 e, na análise feita na [verificação das correções](../prototipo-corrigido/verificacao-das-correcoes.md#5-análise-de-dependências), foi classificada como falso positivo (a CVE trata da biblioteca PHP `lcobucci/jwt`, não do `PyJWT`), assim como a CVE associada ao `opentelemetry-api`. Com a justificativa registrada, por exemplo em um arquivo de supressão do Dependency-Check, o QG5 é liberado.
+Uma CVE ou um alerta que a análise classifica como **falso positivo** não bloqueia, desde que a justificativa fique registrada. Foi o que aconteceu com a CVE do exemplo B4: a [verificação das correções](../prototipo-corrigido/verificacao-das-correcoes.md#5-análise-de-dependências) mostrou que ela trata de uma biblioteca PHP, e não do `PyJWT`, e a registrou como falso positivo.
 
 ## Relação com o NIST CSF 2.0
 
@@ -89,11 +89,3 @@ Uma CVE ou um alerta que a análise classifica como **falso positivo** não bloq
 | 3, 4, 5 e 7                | Protect (5 também Identify, ID.RA, nas CVEs) |
 | 6 e 8 (detecção)           | Detect                                     |
 | 8 (resposta e recuperação) | Respond e Recover                          |
-
-## Vídeo final
-
-<!-- Substituir pelo link do vídeo final da disciplina antes da entrega. -->
-
-[▶ Vídeo final do projeto](LINK_DO_VIDEO)
-
-O vídeo apresenta o sistema, as ameaças e riscos prioritários, a arquitetura segura, o protótipo corrigido, as regras de detecção e este pipeline DevSecOps.
